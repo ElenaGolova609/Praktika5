@@ -1,0 +1,31 @@
+#include <iostream>
+#include <list>
+#include <string>
+
+int main() {
+    std::list<std::string> l = {"Ivanov" , "Petrov" , "Sidorov",  "Alekseev" , "Borisov"};
+    
+    std::cout << "Удаляем фамилию на А " << std::endl;
+    
+    for (auto iter = l.begin(); iter != l.end(); ) {
+        if((*iter)[0] == 'A'){
+            iter = l.erase(iter);
+        } else {
+            iter++;
+        }
+    
+    }
+    
+    l.sort();
+    
+    
+    for(const auto A : l){
+        std::cout << A << " ";
+        
+    }
+    
+    std::cout<<std::endl;
+    
+    return 0;
+
+}
