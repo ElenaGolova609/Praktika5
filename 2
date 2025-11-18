@@ -1,0 +1,44 @@
+#include <iostream>
+#include <ctime>
+#include <deque>
+
+int main(){
+    srand(time(0));
+    std::deque<int> d = {10,43,54};
+    std::cout << "Если заказ срочный он должен быть(>70) , всё остальное добавляется в конец" << std::endl;
+    
+    std::cout << std::endl;
+    
+    std::cout << "Список нынешних заказов: ";
+    for (int zakaz : d){
+        std::cout << zakaz << " ";
+    }
+    
+    std::cout << std::endl;
+    
+     for (int i = 0; i < 10; i++) {
+        int chis = rand() % 100;
+        std::cout << "У вас новый заказ: ";
+        
+        
+        if ( chis > 70){
+            d.push_front(chis);
+            std::cout << "Срочный заказ!(добавил в начало): " << chis << std::endl;
+            d.pop_front();
+        }
+        else{
+            d.push_back(chis);
+            std::cout << "Легкий заказ!(добавил в конец): " << chis << std::endl;
+            d.pop_front();
+        }
+        
+    }
+    
+    std::cout << std::endl;
+    std::cout << "Итоговый список ";
+    for (int zakaz : d){
+        std::cout << zakaz << " ";
+        
+    }
+    
+}
