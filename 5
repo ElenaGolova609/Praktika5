@@ -1,0 +1,26 @@
+#include <iostream>
+#include <list>
+
+int main() {
+    std::list<int> a = {1, 3, 5, 7};
+    std::list<int> b = {2, 3, 6, 7, 8};
+    
+    a.merge(b);
+
+    a.unique();
+
+    auto iter = a.begin();
+    for (auto iter = a.begin(); iter != a.end(); ){
+        if (*iter > 6){
+            iter = a.erase(iter); 
+        } else {
+            ++iter;
+        }
+    }
+    
+    for (int x : a) {
+        std::cout << x << "\n";
+    }
+
+}
+    
