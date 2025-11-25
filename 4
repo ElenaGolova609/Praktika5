@@ -1,0 +1,31 @@
+#include <forward_list>
+#include <iostream>
+#include <iterator>
+
+int main() {
+    std::forward_list<int> A = {5,4,3,2,1};
+    
+    for (int x : A) {
+        std::cout << x << " ";  // 2 3 5 4
+    }
+    
+    auto iter = (A.begin());
+    iter = A.erase_after(A.before_begin());
+    iter = A.erase_after(A.before_begin());
+    iter = A.erase_after(A.before_begin());
+    iter = A.erase_after(A.before_begin());
+    iter = A.erase_after(A.before_begin());
+    
+    std::cout << std::endl;
+    
+    A.push_front(5);
+    A.push_front(4);
+    A.push_front(3);
+    A.push_front(2);
+    A.push_front(1);
+    
+    for (int x : A) {
+        std::cout << x << " ";  // 2 3 5 4
+    }
+}
+    
